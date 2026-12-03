@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juridiquiz – Proposta de Login e Cadastro</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#131a2c;--mu:#64748b;--ln:#d5dce6;--gold:#facc15;--goldsh:#a16207;--navy:#131a2c}
+*{box-sizing:border-box}
+body{margin:0;background:#e8edf3;color:var(--ink);font:400 15px/1.45 Roboto,sans-serif;padding:28px 14px 60px}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
+.top{max-width:900px;margin:0 auto 14px;text-align:center}
+.top h1{font-size:30px}.top p{color:var(--mu);margin:6px 0 0}
+.ctrl{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
+.seg{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 16px;font:600 14px Fredoka,sans-serif;cursor:pointer;color:var(--ink)}
+.seg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.frame{width:1000px;max-width:100%;margin:14px auto 0;transition:width .25s;container:lg/inline-size}
+.frame.mobile{width:390px}
+.scr{display:grid;grid-template-columns:1.05fr 1fr;min-height:640px;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.22);background:#fff}
+/* lado da marca */
+.brand{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:34px 28px 26px;color:#fff;text-align:center;overflow:hidden;
+ background-color:#131a2c;background-image:radial-gradient(ellipse at 50% 62%,rgba(37,99,235,.38),transparent 62%),radial-gradient(circle,rgba(250,204,21,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(250,204,21,.5) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(250,204,21,.6) 0 1.4px,transparent 2px);
+ background-size:auto,137px 109px,89px 151px,181px 127px;background-position:0 0,23px 31px,61px 12px,97px 73px}
+.logo{width:min(330px,80%)}
+.logo svg{width:100%;height:auto;display:block;overflow:visible}
+.word{font-family:"Luckiest Guy","Fredoka","Comic Sans MS",cursive,sans-serif;font-size:86px;dominant-baseline:central}
+.svg-letter{fill:#f8fafc;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 12px rgba(0,0,0,.55));transform-box:fill-box;transform-origin:center;animation:letterWaveSvg 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
+.svg-letter.q{fill:#facc15;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 14px rgba(250,204,21,.25))}
+@keyframes letterWaveSvg{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(calc(var(--tilt,1)*1.6deg))}}
+.svg-particle{transform-box:fill-box;transform-origin:center;opacity:0;filter:drop-shadow(0 0 6px rgba(250,204,21,.9));animation:particleOrbitSvg var(--dur,4.2s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes particleOrbitSvg{0%{opacity:0;transform:translate(0,10px) scale(.4)}25%{opacity:.95}50%{opacity:.85;transform:translate(var(--dx,12px),var(--dy,-18px)) scale(1.15)}80%{opacity:.4}100%{opacity:0;transform:translate(calc(var(--dx,12px)*-.6),calc(var(--dy,-18px) - 14px)) scale(.35)}}
+.wz{width:min(250px,60%);aspect-ratio:400/450;margin:6px 0 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.slogan{font:600 28px/1.15 Fredoka,sans-serif;margin:6px 0 0;max-width:360px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.slogan em{font-style:normal;color:#facc15;position:relative;white-space:nowrap}
+.slogan em::after{content:"✦";position:absolute;right:-.7em;top:-.45em;font-size:.55em;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.mbr{display:none}
+.sub{color:#cbd5e1;font-size:14px;margin:0;max-width:330px}
+/* lado do formulário */
+.formside{display:flex;align-items:center;justify-content:center;padding:34px 36px;background:#fff}
+.box{width:100%;max-width:370px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f7;border-radius:14px;padding:4px;margin-bottom:18px}
+.tab{height:42px;border:0;border-radius:11px;background:transparent;font:600 16px Fredoka,sans-serif;color:var(--mu);cursor:pointer}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,23,42,.18)}
+.box h2{font-size:26px;line-height:1.1}
+.box .lead{color:var(--mu);margin:4px 0 16px}
+.soc{display:flex;flex-direction:column;gap:10px}
+.sb{display:flex;align-items:center;justify-content:center;gap:12px;height:48px;border-radius:12px;font:500 16px Roboto,sans-serif;cursor:pointer;border:1px solid #747775}
+.sb svg{width:20px;height:20px;flex:none}
+.sb.g{background:#fff;color:#1f1f1f}
+.sb.g:hover{background:#f6f8fa}
+.sb.a{background:#000;color:#fff;border-color:#000}
+.sb.a:hover{background:#1c1c1e}
+.sb:focus-visible,.tab:focus-visible,.go:focus-visible,.lnk:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mu);font-size:13px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--ln)}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.f label{font:600 14px Fredoka,sans-serif;letter-spacing:.3px}
+.in{position:relative}
+.in input{width:100%;height:46px;padding:0 44px 0 14px;border:2px solid var(--ln);border-radius:12px;font:500 15px Roboto,sans-serif;color:var(--ink);background:#fff}
+.in input:focus{outline:3px solid #2563eb44;border-color:#2563eb}
+.in.bad input{border-color:#dc2626}
+.eye{position:absolute;right:6px;top:5px;width:36px;height:36px;border:0;background:none;cursor:pointer;color:var(--mu);border-radius:8px}
+.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.err{color:#dc2626;font-size:13px;min-height:0}
+.hint{color:var(--mu);font-size:12.5px}
+.row{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+.lnk{background:none;border:0;padding:0;color:#2563eb;font:500 14px Roboto,sans-serif;cursor:pointer;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:13.5px;color:#334155}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:#131a2c;flex:none}
+.go{width:100%;height:50px;border:0;border-radius:14px;background:var(--gold);color:#0b1020;font:600 18px Fredoka,sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 0 var(--goldsh)}
+.go:active{transform:translateY(3px);box-shadow:none}
+.swap{text-align:center;margin:16px 0 0;color:var(--mu);font-size:14px}
+.legal{text-align:center;margin:14px 0 0;color:var(--mu);font-size:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1020;color:#fff;padding:10px 18px;border-radius:999px;font:600 15px Fredoka,sans-serif;z-index:9;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.toast[hidden]{display:none}
+[hidden]{display:none!important}
+/* celular */
+@container lg (max-width:760px){
+  .scr{grid-template-columns:1fr;min-height:0}
+  .brand{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-areas:"logo logo" "wz slogan";align-items:center;justify-items:center;column-gap:4px;row-gap:6px;padding:22px 16px 0}
+  .logo{grid-area:logo;width:min(250px,70%)}
+  .wz{grid-area:wz;align-self:end;justify-self:start;width:276px;aspect-ratio:400/300;overflow:hidden;margin:0 -60px 0 0;filter:none;transform:translateX(-70px)}
+  .wz svg.blue-wizard-svg{display:block;width:100%;height:auto}
+  .slogan{grid-area:slogan;font-size:25.2px;max-width:none;margin:0 0 6px;text-align:center;justify-self:center;align-self:center;transform:translateX(-40px);white-space:nowrap}
+  .mbr{display:inline}
+  .sub{display:none}
+  .formside{padding:22px 20px 26px}
+}
+.notes{max-width:900px;margin:30px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.note{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--ln)}
+.note h3{font-size:17px;margin-bottom:6px}.note ul{margin:0;padding-left:18px;color:#334155}.note li{margin:4px 0}
+.q{background:#fffbeb;border-color:#fde68a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* animações originais do Mago Memorium */
+.wz .dark-wizard-svg,.wz .king-svg,.wz .queen-svg,.wz .blue-wizard-svg{
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+.wz .wizard-body{
+      animation: floatWizard 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.wz .dark-wizard-svg .dark-eye-group{
+      transform-origin: 200px 158px;
+      animation: darkWizardIdleBlink 3s ease-in-out infinite;
+    }
+.wz .dark-wizard-mouth{
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.wz .staff-group{
+      animation: floatStaff 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.wz .orb-glow{
+      animation: pulseOrb 2.5s ease-in-out infinite;
+      transform-origin: 295px 155px;
+    }
+.wz .dark-wizard-svg .star-twinkle-1{
+      animation: twinkleRed 3s ease-in-out infinite;
+    }
+.wz .dark-wizard-svg .star-twinkle-2{
+      animation: twinkleRed 3s ease-in-out infinite 1s;
+    }
+.wz .dark-wizard-svg .star-twinkle-3{
+      animation: twinkleRed 3s ease-in-out infinite 2s;
+    }
+.wz .particle-1{
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.wz .particle-2{
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.wz .particle-3{
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.wz .floor-shadow{
+      animation: shadowScale 4s ease-in-out infinite;
+      transform-origin: 200px 415px;
+    }
+.wz .king-body{
+      animation: floatKing 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.wz .king-eye-group{
+      transform-origin: 200px 158px;
+      animation: kingIdleBlink 3s ease-in-out infinite;
+    }
+.wz .king-mouth{
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.wz .scepter-group{
+      animation: floatScepter 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.wz .king-svg .star-twinkle-1{
+      animation: twinkleWine 3s ease-in-out infinite;
+    }
+.wz .king-svg .star-twinkle-2{
+      animation: twinkleWine 3s ease-in-out infinite 1s;
+    }
+.wz .king-svg .star-twinkle-3{
+      animation: twinkleWine 3s ease-in-out infinite 2s;
+    }
+.wz .king-particle-1{
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.wz .king-particle-2{
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.wz .king-particle-3{
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.wz .king-particle-4{
+      animation: riseParticle 3.8s ease-in infinite 0.6s;
+    }
+.wz .queen-body{
+      animation: floatQueen 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.wz .queen-svg .queen-eye-group{
+      transform-origin: 200px 157px;
+      animation: queenIdleBlink 3s ease-in-out infinite;
+    }
+.wz .queen-mouth{
+      transform-box: fill-box;
+      transform-origin: center 40%;
+    }
+.wz .wand-scepter-group{
+      animation: floatWandScepter 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.wz .queen-svg .star-twinkle-1{
+      animation: twinkleGoldQueen 3s ease-in-out infinite;
+    }
+.wz .queen-svg .star-twinkle-2{
+      animation: twinkleGoldQueen 3s ease-in-out infinite 1s;
+    }
+.wz .queen-svg .star-twinkle-3{
+      animation: twinkleGoldQueen 3s ease-in-out infinite 2s;
+    }
+.wz .queen-particle-1{
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.wz .queen-particle-2{
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.wz .queen-particle-3{
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.wz .queen-particle-4{
+      animation: riseParticle 3.8s ease-in infinite 0.6s;
+    }
+.wz .blue-wizard-svg .blue-eye-group{
+      transform-origin: 200px 158px;
+      animation: blueWizardIdleBlink 3s ease-in-out infinite;
+    }
+.wz .blue-wizard-mouth{
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.wz .blue-wizard-svg .star-twinkle-1{
+      animation: twinkleGold 3s ease-in-out infinite;
+    }
+.wz .blue-wizard-svg .star-twinkle-2{
+      animation: twinkleGold 3s ease-in-out infinite 1s;
+    }
+.wz .blue-wizard-svg .star-twinkle-3{
+      animation: twinkleGold 3s ease-in-out infinite 2s;
+    }
+
+@keyframes twinkleGold {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #ffd700);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #ffea00);
+      }
+    }
+
+@keyframes floatWizard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+@keyframes darkWizardIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+
+@keyframes floatStaff {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+
+@keyframes pulseOrb {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 1;
+      }
+    }
+
+@keyframes twinkleRed {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #7f1d1d);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #991b1b);
+      }
+    }
+
+@keyframes riseParticle {
+      0% {
+        transform: translateY(0px) scale(0.5);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-45px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+@keyframes shadowScale {
+      0%, 100% {
+        transform: scaleX(1);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scaleX(0.85);
+        opacity: 0.3;
+      }
+    }
+
+@keyframes floatKing {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+@keyframes kingIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+
+@keyframes floatScepter {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+
+@keyframes twinkleWine {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #58111a);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #881337);
+      }
+    }
+
+@keyframes floatQueen {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+@keyframes queenIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+
+@keyframes floatWandScepter {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+
+@keyframes twinkleGoldQueen {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #eab308);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #fef08a);
+      }
+    }
+
+@keyframes blueWizardIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Proposta: login e cadastro</h1>
+  <p>A página abre em “Criar conta”. Alterne para “Entrar” e teste “Esqueci minha senha”. Os botões e campos são só demonstração: nada é enviado.</p>
+  <div class="ctrl"><button class="seg on" data-m="d">Computador</button><button class="seg" data-m="m">Celular</button></div>
+</div>
+
+<div class="frame" id="frame">
+ <div class="scr">
+  <section class="brand" aria-label="Juridiquiz">
+    <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="pGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef08a"/><stop offset=".6" stop-color="#facc15" stop-opacity=".95"/><stop offset="1" stop-color="#eab308" stop-opacity="0"/></radialGradient></defs></svg>
+    <div class="logo">
+      <svg viewBox="115 128 430 98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Juridiquiz">
+        <text class="word" y="176">
+          <tspan class="svg-letter" x="128" style="--i:0;--tilt:-1">J</tspan><tspan class="svg-letter" x="163" style="--i:1;--tilt:1">U</tspan><tspan class="svg-letter" x="212" style="--i:2;--tilt:-1">R</tspan><tspan class="svg-letter" x="260" style="--i:3;--tilt:1">I</tspan><tspan class="svg-letter" x="285" style="--i:4;--tilt:-1">D</tspan><tspan class="svg-letter" x="331" style="--i:5;--tilt:1">I</tspan><tspan class="svg-letter q" x="358" style="--i:6;--tilt:-1">Q</tspan><tspan class="svg-letter q" x="412" style="--i:7;--tilt:1">U</tspan><tspan class="svg-letter q" x="460" style="--i:8;--tilt:-1">I</tspan><tspan class="svg-letter q" x="486" style="--i:9;--tilt:1">Z</tspan>
+        </text>
+        <circle class="svg-particle" cx="140" cy="140" r="4.5" fill="url(#pGlow)" style="--dx:-12px;--dy:-20px;--dur:4.1s;--delay:0s"/>
+        <rect class="svg-particle" x="230" y="205" width="5" height="5" rx="1.5" fill="#fde047" style="--dx:14px;--dy:-16px;--dur:3.8s;--delay:.7s"/>
+        <circle class="svg-particle" cx="300" cy="135" r="5" fill="url(#pGlow)" style="--dx:10px;--dy:-22px;--dur:4.6s;--delay:1.4s"/>
+        <circle class="svg-particle" cx="385" cy="210" r="4" fill="url(#pGlow)" style="--dx:-10px;--dy:-16px;--dur:3.9s;--delay:2.1s"/>
+        <rect class="svg-particle" x="455" y="136" width="5.5" height="5.5" rx="1.5" fill="#fde047" style="--dx:-14px;--dy:-18px;--dur:4.4s;--delay:.4s"/>
+        <circle class="svg-particle" cx="520" cy="205" r="4.8" fill="url(#pGlow)" style="--dx:12px;--dy:-19px;--dur:4.2s;--delay:1.8s"/>
+      </svg>
+    </div>
+    <div class="wz"><svg class="blue-wizard-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Mago Memorium">
+          <defs>
+            <linearGradient id="blueSceneRobeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#13387c" />
+              <stop offset="50%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#102a5c" />
+            </linearGradient>
+
+            <linearGradient id="blueSceneHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#1e40af" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+
+            <radialGradient id="blueSceneOrbGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#7dd3fc" />
+              <stop offset="80%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </radialGradient>
+
+            <polygon id="blue-scene-tiny-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#facc15" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="wizard-body">
+            <path d="M135 200 L105 385 L295 385 L265 200 Z" fill="#0f234a" />
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#blueSceneRobeGrad)" />
+
+            <path d="M175 215 L165 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 215 L235 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M165 195 L200 245 L235 195" fill="none" stroke="#eab308" stroke-width="4" stroke-linejoin="round" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#0f172a" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="none" stroke="#facc15" stroke-width="3" />
+
+            <use href="#blue-scene-tiny-star" x="155" y="245" class="star-twinkle-1" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="242" y="240" class="star-twinkle-2" transform="scale(0.85)" />
+            <use href="#blue-scene-tiny-star" x="148" y="320" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#blue-scene-tiny-star" x="182" y="345" class="star-twinkle-1" transform="scale(0.8)" />
+            <use href="#blue-scene-tiny-star" x="218" y="315" class="star-twinkle-2" transform="scale(1)" />
+            <use href="#blue-scene-tiny-star" x="252" y="355" class="star-twinkle-3" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="160" y="372" class="star-twinkle-2" transform="scale(0.75)" />
+            <use href="#blue-scene-tiny-star" x="235" y="375" class="star-twinkle-1" transform="scale(0.85)" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#1e40af" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#1e40af" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#cbd5e1" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <!-- Olhos com mesma animação de piscada -->
+            <g class="blue-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueLeftEyelid"
+                d="M179 155 Q185 153.5 191 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueRightEyelid"
+                d="M209 155 Q215 153.5 221 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Sobrancelhas (alternam entre receptivas e franzidas/sérias) -->
+            <path
+              id="blueLeftBrow"
+              d="M175 146 Q184.5 142 193.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              id="blueRightBrow"
+              d="M225 146 Q215.5 142 206.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- Ruga de expressão entre as sobrancelhas (visível no modo sério) -->
+            <path
+              id="blueBrowCrease"
+              d="M198 148 L198 154 M202 148 L202 154"
+              stroke="#b87d60"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              opacity="0"
+            />
+
+            <!-- Nariz definido -->
+            <path
+              id="blueNose"
+              d="M200 156 L197.5 169 Q200 171 202.5 170"
+              fill="none"
+              stroke="#b87d60"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Barba Longa -->
+            <path d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z" fill="#f1f5f9" />
+            <path d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Bigode (alterna entre receptivo e caído/sério) -->
+            <path
+              id="blueMustache"
+              d="M178 180 Q189 175 200 178 Q211 175 222 180 Q211 184 200 180 Q189 184 178 180 Z"
+              fill="#e2e8f0"
+            />
+
+            <!-- Boca (alterna entre pequeno sorriso e linha firme/séria) -->
+            <path
+              class="blue-wizard-mouth"
+              id="blueWizardMouth"
+              d="M192.5 183.5 Q200 188.5 207.5 183.5"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#172554" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#1e40af" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#blueSceneHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#blue-scene-tiny-star" x="195" y="65" class="star-twinkle-2" transform="scale(0.85)" />
+              <use href="#blue-scene-tiny-star" x="178" y="95" class="star-twinkle-1" transform="scale(1)" />
+              <use href="#blue-scene-tiny-star" x="215" y="102" class="star-twinkle-3" transform="scale(0.9)" />
+              <use href="#blue-scene-tiny-star" x="196" y="114" class="star-twinkle-1" transform="scale(0.75)" />
+            </g>
+          </g>
+
+          <g class="staff-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+            <line x1="294" y1="175" x2="281" y2="395" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <path d="M285 172 Q295 182 305 172" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+            <circle class="orb-glow" cx="295" cy="155" r="22" fill="#38bdf8" opacity="0.4" />
+            <circle cx="295" cy="155" r="14" fill="url(#blueSceneOrbGrad)" />
+            <circle class="particle-1" cx="285" cy="135" r="2.5" fill="#fde047" />
+            <circle class="particle-2" cx="305" cy="140" r="2" fill="#7dd3fc" />
+            <circle class="particle-3" cx="295" cy="130" r="3" fill="#fef08a" />
+          </g>
+        </svg></div>
+    <p class="slogan">Estudar por <br class="mbr">questões pode <br class="mbr">ser <em>mágico</em></p>
+    <p class="sub">Questões de certo e errado, cursos, duelos e missões para a sua aprovação.</p>
+  </section>
+
+  <section class="formside">
+   <div class="box">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab on" role="tab" data-v="criar">Criar conta</button>
+      <button class="tab" role="tab" data-v="entrar">Entrar</button>
+    </div>
+
+    <h2 id="ttl">Bem-vindo de volta!</h2>
+    <p class="lead" id="lead">Entre para continuar a sua jornada.</p>
+    <div id="soc">
+      <div class="soc">
+        <button type="button" class="sb g" data-p="Google"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z" fill="#4285F4"/><path d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.33-1.58-5.04-3.7H.96v2.33A9 9 0 0 0 9 18z" fill="#34A853"/><path d="M3.96 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.28-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3-2.33z" fill="#FBBC05"/><path d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3 2.33C4.67 5.16 6.66 3.58 9 3.58z" fill="#EA4335"/></svg>Continue com Google</button>
+        <button type="button" class="sb a" data-p="Apple"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Continue com Apple</button>
+      </div>
+      <div class="or"><span id="orT">ou entre com e-mail</span></div>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="f"><label for="em">E-mail</label><div class="in" id="emW"><input id="em" type="email" autocomplete="email" placeholder="seu@email.com"></div><div class="err" id="emE"></div></div>
+      <div class="f" id="pwF"><label for="pw">Senha</label><div class="in" id="pwW"><input id="pw" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="eye" id="eye" aria-label="Mostrar senha"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="pwE"></div><div class="hint" id="pwH" hidden>Use pelo menos 8 caracteres.</div></div>
+      <div class="row" id="forgot"><button type="button" class="lnk" id="lForgot">Esqueci minha senha</button></div>
+      <label class="chk" id="terms" hidden><input type="checkbox" id="tk"><span>Li e aceito os <a class="lnk" href="#">Termos de Uso</a> e a <a class="lnk" href="#">Política de Privacidade</a>.</span></label>
+      <div class="err" id="tkE" style="margin:-8px 0 8px"></div>
+      <button type="submit" class="go" id="go">Entrar</button>
+    </form>
+
+    <p class="swap" id="swap">Ainda não tem conta? <button type="button" class="lnk" id="lSwap">Criar conta</button></p>
+    <p class="legal" id="legal" hidden>Ao continuar com Google ou Apple, você concorda com os Termos de Uso e a Política de Privacidade.</p>
+   </div>
+  </section>
+ </div>
+</div>
+
+<div class="notes">
+  <div class="note"><h3>O que tem na página</h3><ul>
+    <li><b>Marca:</b> logomarca animada e só o Mago Memorium (os outros personagens não aparecem), com o slogan “Estudar por questões pode ser mágico”.</li>
+    <li><b>Entrar / Criar conta:</b> abas no topo do formulário. Nas duas, os botões <b>Continue com Google</b> e <b>Continue com Apple</b> vêm primeiro, no padrão que as pessoas já conhecem.</li>
+    <li><b>E-mail e senha:</b> como segunda opção. Tem mostrar/ocultar senha, mensagens de erro e, no cadastro, aceite dos termos.</li>
+    <li><b>Esqueci minha senha:</b> pede o e-mail e envia um link de redefinição.</li>
+    <li><b>Celular:</b> a marca fica em cima, menor, e o formulário logo abaixo.</li>
+  </ul></div>
+  <div class="note q"><h3>Para você decidir</h3><ul>
+    <li><b>Depois do primeiro acesso</b> (qualquer método), aparece o pop-up que já existe de nome de usuário e carreira. Quem já tem conta vai direto para a Sala de Estudos. Pode ser assim?</li>
+    <li><b>Apple:</b> o “Continue com Apple” exige uma conta de desenvolvedor da Apple (paga, anual). Se quiser economizar no começo, dá para lançar só com Google e e-mail e incluir a Apple depois. Qual prefere?</li>
+    <li>Exigir <b>confirmação do e-mail</b> no cadastro tradicional (recomendo, por segurança)?</li>
+    <li>Quer a <b>introdução</b> (a página 1) antes desta tela ou depois do cadastro?</li>
+    <li><b>Para o futuro:</b> o login e a segurança dos dados serão feitos pelo serviço de autenticação do Supabase. Aqui é só o desenho.</li>
+  </ul></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let view='criar';
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function setView(v){
+ view=v;const forgot=v==='esqueci',signup=v==='criar';
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===(forgot?'entrar':v)));
+ $('tabs').hidden=forgot;$('soc').hidden=forgot;
+ $('pwF').hidden=forgot;$('forgot').hidden=forgot||signup;$('terms').hidden=!signup;$('tkE').textContent='';
+ $('pwH').hidden=!signup;$('legal').hidden=forgot;
+ $('pw').autocomplete=signup?'new-password':'current-password';
+ $('pw').placeholder=signup?'Crie uma senha':'Sua senha';
+ if(forgot){$('go').textContent='Enviar link de redefinição';$('swap').innerHTML='<button type="button" class="lnk" id="lBack">← Voltar para entrar</button>';
+   $('ttl').textContent='Esqueceu a senha?';$('lead').textContent='Informe o seu e-mail e enviaremos um link para criar uma nova senha.';}
+ else{$('go').textContent=signup?'Criar conta':'Entrar';
+   $('swap').innerHTML=signup?'Já tem conta? <button type="button" class="lnk" id="lSwap">Entrar</button>':'Ainda não tem conta? <button type="button" class="lnk" id="lSwap">Criar conta</button>';
+   $('ttl').textContent=signup?'Crie a sua conta':'Bem-vindo de volta!';
+   $('lead').textContent=signup?'Comece a estudar com o Mago Memorium.':'Entre para continuar a sua jornada.';
+   $('orT').textContent=signup?'ou cadastre-se com e-mail':'ou entre com e-mail';}
+ ['emW','pwW'].forEach(i=>$(i).classList.remove('bad'));$('emE').textContent='';$('pwE').textContent='';
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.addEventListener('click',e=>{
+ if(e.target.id==='lSwap')setView(view==='criar'?'entrar':'criar');
+ if(e.target.id==='lBack')setView('entrar');
+ if(e.target.id==='lForgot'){setView('esqueci');}
+ const s=e.target.closest('.sb');if(s)toast('Aqui abriria o login com '+s.dataset.p);
+});
+$('eye').onclick=()=>{const p=$('pw');const show=p.type==='password';p.type=show?'text':'password';$('eye').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha')};
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();let ok=true;
+ const em=$('em').value.trim(),pw=$('pw').value;
+ const bad=(w,m,t)=>{$(w).classList.add('bad');$(m).textContent=t;ok=false};
+ ['emW','pwW'].forEach(i=>$(i).classList.remove('bad'));$('emE').textContent='';$('pwE').textContent='';$('tkE').textContent='';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))bad('emW','emE','Digite um e-mail válido.');
+ if(view!=='esqueci'){
+   if(!pw)bad('pwW','pwE','Digite a sua senha.');
+   else if(view==='criar'&&pw.length<8)bad('pwW','pwE','A senha precisa ter pelo menos 8 caracteres.');
+   if(view==='criar'&&!$('tk').checked){$('tkE').textContent='Aceite os termos para continuar.';ok=false}
+ }
+ if(!ok)return;
+ toast(view==='esqueci'?'Se o e-mail existir, enviaremos um link':(view==='criar'?'Conta criada (demonstração)':'Login realizado (demonstração)'));
+});
+setView('criar');
+document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x===b));$('frame').classList.toggle('mobile',b.dataset.m==='m')});
+</script>
+</body>
+</html>
