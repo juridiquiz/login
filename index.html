@@ -3,21 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Juridiquiz – Proposta de Login e Cadastro</title>
+<title>Juridiquiz – Criar conta ou entrar</title>
+<meta name="description" content="Estudar por questões pode ser mágico. Crie sua conta ou entre no Juridiquiz.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#131a2c;--mu:#64748b;--ln:#d5dce6;--gold:#facc15;--goldsh:#a16207;--navy:#131a2c}
 *{box-sizing:border-box}
-body{margin:0;background:#e8edf3;color:var(--ink);font:400 15px/1.45 Roboto,sans-serif;padding:28px 14px 60px}
+body{margin:0;background:#fff;color:var(--ink);font:400 15px/1.45 Roboto,sans-serif}
 h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
-.top{max-width:900px;margin:0 auto 14px;text-align:center}
-.top h1{font-size:30px}.top p{color:var(--mu);margin:6px 0 0}
-.ctrl{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}
-.seg{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 16px;font:600 14px Fredoka,sans-serif;cursor:pointer;color:var(--ink)}
-.seg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.frame{width:1000px;max-width:100%;margin:14px auto 0;transition:width .25s;container:lg/inline-size}
-.frame.mobile{width:390px}
-.scr{display:grid;grid-template-columns:1.05fr 1fr;min-height:640px;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.22);background:#fff}
+.frame{width:100%}
+.scr{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;min-height:100dvh;background:#fff}
 /* lado da marca */
 .brand{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:34px 28px 26px;color:#fff;text-align:center;overflow:hidden;
  background-color:#131a2c;background-image:radial-gradient(ellipse at 50% 62%,rgba(37,99,235,.38),transparent 62%),radial-gradient(circle,rgba(250,204,21,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(250,204,21,.5) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(250,204,21,.6) 0 1.4px,transparent 2px);
@@ -78,8 +73,8 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .toast[hidden]{display:none}
 [hidden]{display:none!important}
 /* celular */
-@container lg (max-width:760px){
-  .scr{grid-template-columns:1fr;min-height:0}
+@media (max-width:760px){
+  .scr{grid-template-columns:1fr;min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr}
   .brand{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-areas:"logo logo" "wz slogan";align-items:center;justify-items:center;column-gap:4px;row-gap:6px;padding:22px 16px 0}
   .logo{grid-area:logo;width:min(250px,70%)}
   .wz{grid-area:wz;align-self:end;justify-self:start;width:276px;aspect-ratio:400/300;overflow:hidden;margin:0 -60px 0 0;filter:none;transform:translateX(-70px)}
@@ -89,10 +84,6 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
   .sub{display:none}
   .formside{padding:22px 20px 26px}
 }
-.notes{max-width:900px;margin:30px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.note{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--ln)}
-.note h3{font-size:17px;margin-bottom:6px}.note ul{margin:0;padding-left:18px;color:#334155}.note li{margin:4px 0}
-.q{background:#fffbeb;border-color:#fde68a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 /* animações originais do Mago Memorium */
 .wz .dark-wizard-svg,.wz .king-svg,.wz .queen-svg,.wz .blue-wizard-svg{
@@ -419,12 +410,6 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 </style>
 </head>
 <body>
-<div class="top">
-  <h1>Proposta: login e cadastro</h1>
-  <p>A página abre em “Criar conta”. Alterne para “Entrar” e teste “Esqueci minha senha”. Os botões e campos são só demonstração: nada é enviado.</p>
-  <div class="ctrl"><button class="seg on" data-m="d">Computador</button><button class="seg" data-m="m">Celular</button></div>
-</div>
-
 <div class="frame" id="frame">
  <div class="scr">
   <section class="brand" aria-label="Juridiquiz">
@@ -645,25 +630,10 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
  </div>
 </div>
 
-<div class="notes">
-  <div class="note"><h3>O que tem na página</h3><ul>
-    <li><b>Marca:</b> logomarca animada e só o Mago Memorium (os outros personagens não aparecem), com o slogan “Estudar por questões pode ser mágico”.</li>
-    <li><b>Entrar / Criar conta:</b> abas no topo do formulário. Nas duas, os botões <b>Continue com Google</b> e <b>Continue com Apple</b> vêm primeiro, no padrão que as pessoas já conhecem.</li>
-    <li><b>E-mail e senha:</b> como segunda opção. Tem mostrar/ocultar senha, mensagens de erro e, no cadastro, aceite dos termos.</li>
-    <li><b>Esqueci minha senha:</b> pede o e-mail e envia um link de redefinição.</li>
-    <li><b>Celular:</b> a marca fica em cima, menor, e o formulário logo abaixo.</li>
-  </ul></div>
-  <div class="note q"><h3>Para você decidir</h3><ul>
-    <li><b>Depois do primeiro acesso</b> (qualquer método), aparece o pop-up que já existe de nome de usuário e carreira. Quem já tem conta vai direto para a Sala de Estudos. Pode ser assim?</li>
-    <li><b>Apple:</b> o “Continue com Apple” exige uma conta de desenvolvedor da Apple (paga, anual). Se quiser economizar no começo, dá para lançar só com Google e e-mail e incluir a Apple depois. Qual prefere?</li>
-    <li>Exigir <b>confirmação do e-mail</b> no cadastro tradicional (recomendo, por segurança)?</li>
-    <li>Quer a <b>introdução</b> (a página 1) antes desta tela ou depois do cadastro?</li>
-    <li><b>Para o futuro:</b> o login e a segurança dos dados serão feitos pelo serviço de autenticação do Supabase. Aqui é só o desenho.</li>
-  </ul></div>
-</div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
+const JQ_HOME='https://juridiquiz.github.io/';
 const $=id=>document.getElementById(id);
 let view='criar';
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
@@ -689,7 +659,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='lSwap')setView(view==='criar'?'entrar':'criar');
  if(e.target.id==='lBack')setView('entrar');
  if(e.target.id==='lForgot'){setView('esqueci');}
- const s=e.target.closest('.sb');if(s)toast('Aqui abriria o login com '+s.dataset.p);
+ const s=e.target.closest('.sb');if(s)window.location.href=JQ_HOME;   // por enquanto, Google e Apple levam à página inicial; depois entram o login oficial
 });
 $('eye').onclick=()=>{const p=$('pw');const show=p.type==='password';p.type=show?'text':'password';$('eye').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha')};
 $('form').addEventListener('submit',e=>{
@@ -704,10 +674,9 @@ $('form').addEventListener('submit',e=>{
    if(view==='criar'&&!$('tk').checked){$('tkE').textContent='Aceite os termos para continuar.';ok=false}
  }
  if(!ok)return;
- toast(view==='esqueci'?'Se o e-mail existir, enviaremos um link':(view==='criar'?'Conta criada (demonstração)':'Login realizado (demonstração)'));
+ toast('O acesso por e-mail e senha será ativado em breve.');
 });
 setView('criar');
-document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg').forEach(x=>x.classList.toggle('on',x===b));$('frame').classList.toggle('mobile',b.dataset.m==='m')});
 </script>
 </body>
 </html>
