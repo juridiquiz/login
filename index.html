@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,8 +15,22 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .scr{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;min-height:100dvh;background:#fff}
 /* lado da marca */
 .brand{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:34px 28px 26px;color:#fff;text-align:center;overflow:hidden;
- background-color:#131a2c;background-image:radial-gradient(ellipse at 50% 62%,rgba(37,99,235,.38),transparent 62%),radial-gradient(circle,rgba(250,204,21,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(250,204,21,.5) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(250,204,21,.6) 0 1.4px,transparent 2px);
+ background-color:#131a2c;background-image:radial-gradient(circle,rgba(250,204,21,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(250,204,21,.5) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(250,204,21,.6) 0 1.4px,transparent 2px);
  background-size:auto,137px 109px,89px 151px,181px 127px;background-position:0 0,23px 31px,61px 12px,97px 73px}
+.logo-full{width:min(728px,122%);flex:none;margin:0 0 4px;transform:translateY(-62px) scale(1.2)}
+.logo-svg{width:100%;height:auto;display:block;overflow:visible}
+.svg-word-juridi,.svg-word-quiz{font-family:"Luckiest Guy","Fredoka","Comic Sans MS",cursive,sans-serif;font-size:86px;letter-spacing:0;dominant-baseline:central}
+.logo-full .svg-letter{fill:#f8fafc}
+.logo-full .svg-word-quiz .svg-letter{fill:#facc15;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 14px rgba(250,204,21,.25))}
+.wizard-head{animation:floatHead 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes floatHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.logo-full .eye-group{transform-origin:200px 158px;animation:idleBlink 3s ease-in-out infinite}
+@keyframes idleBlink{0%,84%,100%{transform:scaleY(1)}89%{transform:scaleY(.08)}94%{transform:scaleY(1)}}
+.logo-full .star-twinkle-1{animation:twinkleGoldL 3s ease-in-out infinite}
+.logo-full .star-twinkle-2{animation:twinkleGoldL 3s ease-in-out infinite 1s}
+.logo-full .star-twinkle-3{animation:twinkleGoldL 3s ease-in-out infinite 2s}
+@keyframes twinkleGoldL{0%,100%{opacity:.65;filter:drop-shadow(0 0 1px #ffd700)}50%{opacity:1;filter:drop-shadow(0 0 5px #ffea00)}}
+.brand .logo,.brand .wz{display:none}
 .logo{width:min(330px,80%)}
 .logo svg{width:100%;height:auto;display:block;overflow:visible}
 .word{font-family:"Luckiest Guy","Fredoka","Comic Sans MS",cursive,sans-serif;font-size:86px;dominant-baseline:central}
@@ -26,12 +40,11 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 .svg-particle{transform-box:fill-box;transform-origin:center;opacity:0;filter:drop-shadow(0 0 6px rgba(250,204,21,.9));animation:particleOrbitSvg var(--dur,4.2s) ease-in-out infinite;animation-delay:var(--delay,0s)}
 @keyframes particleOrbitSvg{0%{opacity:0;transform:translate(0,10px) scale(.4)}25%{opacity:.95}50%{opacity:.85;transform:translate(var(--dx,12px),var(--dy,-18px)) scale(1.15)}80%{opacity:.4}100%{opacity:0;transform:translate(calc(var(--dx,12px)*-.6),calc(var(--dy,-18px) - 14px)) scale(.35)}}
 .wz{width:min(250px,60%);aspect-ratio:400/450;margin:6px 0 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
-.slogan{font:600 28px/1.15 Fredoka,sans-serif;margin:6px 0 0;max-width:360px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.slogan{font:600 33.6px/1.15 Fredoka,sans-serif;margin:6px 0 0;max-width:none;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.35);transform:translateY(-52px)}
 .slogan em{font-style:normal;color:#facc15;position:relative;white-space:nowrap}
 .slogan em::after{content:"✦";position:absolute;right:-.7em;top:-.45em;font-size:.55em;animation:tw 1.8s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 .mbr{display:none}
-.sub{color:#cbd5e1;font-size:14px;margin:0;max-width:330px}
 /* lado do formulário */
 .formside{display:flex;align-items:center;justify-content:center;padding:34px 36px;background:#fff}
 .box{width:100%;max-width:370px}
@@ -75,15 +88,38 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
 /* celular */
 @media (max-width:760px){
   .scr{grid-template-columns:1fr;min-height:100vh;min-height:100dvh;grid-template-rows:auto 1fr}
-  .brand{display:grid;grid-template-columns:216px minmax(0,1fr);grid-template-areas:"logo logo" "wz slogan";align-items:center;justify-items:center;column-gap:4px;row-gap:6px;padding:22px 16px 0}
-  .logo{grid-area:logo;width:min(250px,70%)}
-  .wz{grid-area:wz;align-self:end;justify-self:start;width:276px;aspect-ratio:400/300;overflow:hidden;margin:0 -60px 0 0;filter:none;transform:translateX(-70px)}
-  .wz svg.blue-wizard-svg{display:block;width:100%;height:auto}
-  .slogan{grid-area:slogan;font-size:25.2px;max-width:none;margin:0 0 6px;text-align:center;justify-self:center;align-self:center;transform:translateX(-40px);white-space:nowrap}
-  .mbr{display:inline}
-  .sub{display:none}
+  .brand .logo,.brand .wz{display:none}
+  .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:34px 16px 30px}
+  .logo-full{width:min(480px,128%);transform:translateY(-6px);margin:0}
+  .slogan{font-size:25.2px;max-width:none;margin:0;text-align:center;transform:translateY(-6px);white-space:nowrap}
+  .mbr{display:none}
+  .dbr{display:inline}
+  .scr .brand::after{top:auto;left:0;width:auto;height:110px;background:linear-gradient(to bottom,rgba(5,11,29,0),#050b1d)}
   .formside{padding:22px 20px 26px}
 }
+/* tema noturno (fixo) */
+.brand::after{content:"";position:absolute;pointer-events:none;z-index:0;top:0;bottom:0;right:0;width:200px;background:linear-gradient(to right,rgba(5,11,29,0),#050b1d)}
+.brand>*{position:relative;z-index:1}
+html.dark{color-scheme:dark;--ink:#e8edf8;--mu:#95a3c0;--ln:#22315a}
+html.dark body,html.dark .scr,html.dark .formside{background:#050b1d}
+html.dark .brand{background-color:#08112b}
+html.dark .tabs{background:#0c1634}
+html.dark .tab.on{background:#18285a;color:#fff;box-shadow:none}
+html.dark .sb.g{background:#1a2a58;color:#fff;border:0}
+html.dark .sb.g:hover{background:#223470}
+html.dark .sb.a{background:#fff;color:#000;border-color:#fff}
+html.dark .sb.a svg{fill:#000}
+html.dark .sb.a:hover{background:#e8edf8}
+html.dark .in input{background:#0a1430;color:#e8edf8}
+html.dark .in input::placeholder{color:#6b7a9c}
+html.dark .in input:focus{border-color:#3b82f6}
+html.dark .lnk{color:#60a5fa}
+html.dark .chk{color:#c3cde3}
+html.dark .chk input{accent-color:#facc15}
+html.dark .eye{color:#95a3c0}
+html.dark .err{color:#f87171}
+html.dark .in.bad input{border-color:#f87171}
+html.dark .toast{background:#18285a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 /* animações originais do Mago Memorium */
 .wz .dark-wizard-svg,.wz .king-svg,.wz .queen-svg,.wz .blue-wizard-svg{
@@ -414,6 +450,133 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
  <div class="scr">
   <section class="brand" aria-label="Juridiquiz">
     <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="pGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef08a"/><stop offset=".6" stop-color="#facc15" stop-opacity=".95"/><stop offset="1" stop-color="#eab308" stop-opacity="0"/></radialGradient></defs></svg>
+    <div class="logo-full"><svg
+        class="logo-svg" role="img" aria-label="Juridiquiz"
+        viewBox="0 0 820 310"
+        xmlns="http://www.w3.org/2000/svg"
+        
+      >
+        <defs>
+          <linearGradient id="lfHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2563eb" />
+            <stop offset="60%" stop-color="#1e40af" />
+            <stop offset="100%" stop-color="#172554" />
+          </linearGradient>
+
+          <radialGradient id="lfGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+            <stop offset="60%" stop-color="#facc15" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#eab308" stop-opacity="0" />
+          </radialGradient>
+
+          <polygon
+            id="lfStar"
+            points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8"
+            fill="#facc15"
+          />
+        </defs>
+
+        <g transform="translate(215, 0)">
+          <g class="wizard-head">
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#cbd5e1" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <g class="eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#1e293b" />
+              <path d="M178 155 L192 156" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#1e293b" />
+              <path d="M208 156 L222 155" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <path d="M174 148 L194 153" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M226 148 L206 153" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M198 148 L198 154 M202 148 L202 154" stroke="#b87d60" stroke-width="1.5" stroke-linecap="round" />
+
+            <path
+              d="M200 156 L197 170 L203 171"
+              fill="none"
+              stroke="#b87d60"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z"
+              fill="#f1f5f9"
+            />
+            <path
+              d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255"
+              fill="none"
+              stroke="#cbd5e1"
+              stroke-width="2"
+            />
+
+            <path
+              d="M178 182 Q190 174 200 177 Q210 174 222 182 Q212 186 200 181 Q188 186 178 182 Z"
+              fill="#e2e8f0"
+            />
+
+            <path
+              class="wizard-mouth"
+              
+              d="M192 185 Q200 183 208 185"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#172554" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#1e40af" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#lfHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#lfStar" x="195" y="65" class="star-twinkle-2" transform="scale(0.85)" />
+              <use href="#lfStar" x="178" y="95" class="star-twinkle-1" transform="scale(1)" />
+              <use href="#lfStar" x="215" y="102" class="star-twinkle-3" transform="scale(0.9)" />
+              <use href="#lfStar" x="196" y="114" class="star-twinkle-1" transform="scale(0.75)" />
+            </g>
+          </g>
+        </g>
+
+        <text class="svg-word-juridi" y="176">
+          <tspan class="svg-letter" x="128" style="--i: 0; --tilt: -1;">J</tspan>
+          <tspan class="svg-letter" x="163" style="--i: 1; --tilt: 1;">U</tspan>
+          <tspan class="svg-letter" x="212" style="--i: 2; --tilt: -1;">R</tspan>
+          <tspan class="svg-letter" x="260" style="--i: 3; --tilt: 1;">I</tspan>
+          <tspan class="svg-letter" x="285" style="--i: 4; --tilt: -1;">D</tspan>
+          <tspan class="svg-letter" x="331" style="--i: 5; --tilt: 1;">I</tspan>
+        </text>
+
+        <text class="svg-word-quiz" y="176">
+          <tspan class="svg-letter" x="478" style="--i: 6; --tilt: -1;">Q</tspan>
+          <tspan class="svg-letter" x="532" style="--i: 7; --tilt: 1;">U</tspan>
+          <tspan class="svg-letter" x="580" style="--i: 8; --tilt: -1;">I</tspan>
+          <tspan class="svg-letter" x="606" style="--i: 9; --tilt: 1;">Z</tspan>
+        </text>
+
+        <g>
+          <circle class="svg-particle" cx="68" cy="96" r="4.5" fill="url(#lfGlow)" style="--dx: -12px; --dy: -20px; --dur: 4.1s; --delay: 0s;" />
+          <rect class="svg-particle" x="132" y="232" width="5" height="5" rx="1.5" fill="#fde047" style="--dx: 14px; --dy: -16px; --dur: 3.8s; --delay: 0.7s;" />
+          <circle class="svg-particle" cx="210" cy="72" r="5.5" fill="url(#lfGlow)" style="--dx: 10px; --dy: -22px; --dur: 4.6s; --delay: 1.4s;" />
+          <circle class="svg-particle" cx="285" cy="245" r="4" fill="url(#lfGlow)" style="--dx: -10px; --dy: -16px; --dur: 3.9s; --delay: 2.1s;" />
+          <rect class="svg-particle" x="365" y="34" width="5.5" height="5.5" rx="1.5" fill="#fde047" style="--dx: -14px; --dy: -18px; --dur: 4.4s; --delay: 0.4s;" />
+          <circle class="svg-particle" cx="468" cy="38" r="5.5" fill="url(#lfGlow)" style="--dx: 14px; --dy: -20px; --dur: 4.3s; --delay: 1.8s;" />
+          <circle class="svg-particle" cx="415" cy="276" r="4.8" fill="url(#lfGlow)" style="--dx: 10px; --dy: -15px; --dur: 4.0s; --delay: 1.1s;" />
+          <rect class="svg-particle" x="548" y="76" width="4.5" height="4.5" rx="1.5" fill="#fde047" style="--dx: -12px; --dy: -21px; --dur: 3.7s; --delay: 2.4s;" />
+          <circle class="svg-particle" cx="605" cy="240" r="5.5" fill="url(#lfGlow)" style="--dx: 12px; --dy: -18px; --dur: 4.5s; --delay: 0.9s;" />
+          <circle class="svg-particle" cx="695" cy="92" r="4.8" fill="url(#lfGlow)" style="--dx: 12px; --dy: -19px; --dur: 4.2s; --delay: 1.6s;" />
+          <rect class="svg-particle" x="742" y="222" width="4.5" height="4.5" rx="1.5" fill="#fde047" style="--dx: -10px; --dy: -16px; --dur: 3.6s; --delay: 2.8s;" />
+          <circle class="svg-particle" cx="98" cy="166" r="4" fill="url(#lfGlow)" style="--dx: -14px; --dy: -14px; --dur: 4.7s; --delay: 3.1s;" />
+        </g>
+      </svg></div>
     <div class="logo">
       <svg viewBox="115 128 430 98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Juridiquiz">
         <text class="word" y="176">
@@ -593,8 +756,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;margin:0}
             <circle class="particle-3" cx="295" cy="130" r="3" fill="#fef08a" />
           </g>
         </svg></div>
-    <p class="slogan">Estudar por <br class="mbr">questões pode <br class="mbr">ser <em>mágico</em></p>
-    <p class="sub">Questões de certo e errado, cursos, duelos e missões para a sua aprovação.</p>
+    <p class="slogan">Estudar por <br class="mbr">questões<br class="dbr"> pode <br class="mbr">ser <em>mágico</em></p>
   </section>
 
   <section class="formside">
@@ -650,7 +812,7 @@ function setView(v){
  else{$('go').textContent=signup?'Criar conta':'Entrar';
    $('swap').innerHTML=signup?'Já tem conta? <button type="button" class="lnk" id="lSwap">Entrar</button>':'Ainda não tem conta? <button type="button" class="lnk" id="lSwap">Criar conta</button>';
    $('ttl').textContent=signup?'Crie a sua conta':'Bem-vindo de volta!';
-   $('lead').textContent=signup?'Comece a estudar com o Mago Memorium.':'Entre para continuar a sua jornada.';
+   $('lead').textContent=signup?'A sua jornada começa agora.':'Entre para continuar a sua jornada.';
    $('orT').textContent=signup?'ou cadastre-se com e-mail':'ou entre com e-mail';}
  ['emW','pwW'].forEach(i=>$(i).classList.remove('bad'));$('emE').textContent='';$('pwE').textContent='';
 }
